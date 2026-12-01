@@ -17,7 +17,7 @@ Live site: https://reiiigns.github.io/fates-calling/
 - Local developer settings persistence plus JSON export/import
 - Offline support after the initial online load
 
-The roulette, slot, and card scenes use local CSS/JavaScript plus a vendored Three.js reveal layer for lightweight 3D lighting and object motion; they add no runtime network dependency. The supplied visual references are in `references/`.
+The roulette, slot, and card scenes use local CSS/JavaScript animations; they add no runtime network dependency. (`three-reveal.js` is a small compatibility stub kept for the animation contract; the vendored Three.js build is not loaded by the games.) The supplied visual references are in `references/`.
 
 ## Game previews
 
@@ -50,7 +50,7 @@ Tap **DEV** to adjust die material, timing, audio, sizing, copy, colors, and fon
 
 ## Updating
 
-Edit the static files in the repository root, commit, and push to `main`. GitHub Pages publishes from that branch/root. The service worker uses network-first caching: an online reload refreshes app resources and records them for the next offline launch. If changing the precached file list, update `ASSETS` in `sw.js` and bump its `CACHE` version. `game-modes.js`, `game-modes.css`, `three-reveal.js`, and `vendor/three.module.js` contain the additional scenes and must remain in the precache list.
+Edit the static files in the repository root, commit, and push to `main`. GitHub Pages publishes from that branch/root. The service worker uses network-first caching: an online reload refreshes app resources and records them for the next offline launch. If changing the precached file list, update `ASSETS` in `sw.js` and bump its `CACHE` version. `game-modes.js`, `game-modes.css`, and `three-reveal.js` contain the additional scenes and must remain in the precache list.
 
 ## Troubleshooting
 

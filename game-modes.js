@@ -137,7 +137,7 @@
     if (marquee) marquee.textContent = "FATE'S JACKPOT";
     reels.forEach((reel) => {
       const strip = reel.querySelector('.slot-strip');
-      strip.replaceChildren(...Array.from({ length: 120 * (motionOptions.symbols + 1) }, (_, i) => {
+      strip.replaceChildren(...Array.from({ length: 40 * (motionOptions.symbols + 1) }, (_, i) => {
         const item = document.createElement('span');
         const symbols = ['🍒', '🍋', '🔔', '💎', '⭐', '7', 'BAR', '🍀'];
         const stride = motionOptions.symbols + 1;
@@ -149,8 +149,18 @@
   }
 
   function wait(ms) {
-    return new Promise((resolve) => window.setTimeout(resolve, ms));
+    // Settle-aware: a tap/Space during a long animation resolves waits early.
+    return new Promise((resolve) => {
+      const started = performance.now();
+      const check = () => {
+        if (window.fatesSettleRequested?.() || performance.now() - started >= ms) { resolve(); return; }
+        window.setTimeout(check, 40);
+      };
+      check();
+    });
   }
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function celebrate(mode, student) {
     const scene = scenes.find((item) => item.dataset.scene === mode);
@@ -163,6 +173,7 @@
       void slotMachine.offsetWidth;
       slotMachine.classList.add('jackpot');
     }
+    if (reducedMotion) return;
     const burst = document.createElement('div');
     burst.className = `mode-burst burst-${mode}`;
     burst.setAttribute('aria-hidden', 'true');
@@ -189,13 +200,15 @@
     wheelAngle = targetAngle;
 
     rouletteTable.classList.add('spinning');
+    rouletteTable.classList.remove('has-winner');
+    rouletteWheel.querySelectorAll('.roulette-label.winner').forEach((label) => label.classList.remove('winner'));
     rouletteWheel.style.transitionDuration = '0ms';
     rouletteWheel.style.setProperty('--wheel-rotation', `${startAngle}deg`);
     const spinDuration = duration;
     const start = performance.now();
     return new Promise((resolve) => {
       function step(now) {
-        const progress = Math.min(1, (now - start) / spinDuration);
+        const progress = window.fatesSettleRequested?.() ? 1 : Math.min(1, (now - start) / spinDuration);
         // Keep the wheel coasting for several seconds, with a continuous natural slowdown.
         const eased = 1 - Math.pow(1 - progress, 3.2);
         rouletteWheel.style.setProperty('--wheel-rotation', `${startAngle + (targetAngle - startAngle) * eased}deg`);
@@ -224,10 +237,10 @@
     reels.forEach((reel, i) => {
       const strip = reel.querySelector('.slot-strip');
       const stride = motionOptions.symbols + 1;
-      const targetCell = strip.children[(80 + Number(digits[i])) * stride];
+      const targetCell = strip.children[(24 + Number(digits[i])) * stride];
       const isLeadingZero = digits[i] === '0'
-        && digits.slice(0, i + 1).every((digit) => digit === '0')
-        && digits.slice(i + 1).some((digit) => digit !== '0');
+        && [...digits.slice(0, i + 1)].every((digit) => digit === '0')
+        && [...digits.slice(i + 1)].some((digit) => digit !== '0');
       targetCell.textContent = isLeadingZero
         ? casinoSymbols[window.crypto?.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] % casinoSymbols.length : Math.floor(Math.random() * casinoSymbols.length)]
         : digits[i];
@@ -242,11 +255,11 @@
     const started = performance.now();
     await new Promise((resolve) => {
       function step(now) {
-        const progress = Math.min(1, (now - started) / duration);
+        const progress = window.fatesSettleRequested?.() ? 1 : Math.min(1, (now - started) / duration);
         reels.forEach((reel, i) => {
           const strip = reel.querySelector('.slot-strip');
           const stride = motionOptions.symbols + 1;
-          const targetIndex = (80 + Number(digits[i])) * stride;
+          const targetIndex = (24 + Number(digits[i])) * stride;
           const targetCell = strip.children[targetIndex];
           const targetOffset = targetCell.offsetTop - (reel.clientHeight - targetCell.offsetHeight) / 2;
           const reelProgress = Math.min(1, progress / stopAt[i]);
@@ -257,6 +270,7 @@
             reel.setAttribute('aria-label', `Reel ${i + 1}, ${reelOutcomes[i] === digits[i] ? `student digit ${digits[i]}` : `casino symbol ${reelOutcomes[i]}`}`);
             reel.classList.remove('spinning');
             reel.classList.add('winner');
+            window.fatesReelStop?.();
           }
         });
         if (progress < 1) requestAnimationFrame(step);
@@ -309,6 +323,15 @@
     drawnCard.classList.add('settled');
     drawnCard.style.removeProperty('--draw-duration');
   }
+
+  // Tap/click on the active scene during a long animation settles it early.
+  // Interactive controls (the in-cabinet SPIN button above all) must not
+  // count as a settle tap — their click bubbles up here after starting a spin.
+  document.addEventListener('click', (event) => {
+    if (!busy) return;
+    if (event.target.closest('button, input, select, a, summary, aside')) return;
+    if (event.target.closest('.game-stage')) window.fatesRequestSettle?.();
+  });
 
   window.fatesAnimateMode = async (mode, student, duration) => {
     busy = true;
@@ -431,5 +454,5 @@
   setMode('die');
 })();
 
-import('./three-reveal.js?v=9').catch((error) => console.warn('Three.js reveal layer unavailable', error));
-import('./home-screen.js?v=9').catch((error) => console.warn('Home screen unavailable', error));
+import('./three-reveal.js?v=10').catch((error) => console.warn('Three.js reveal layer unavailable', error));
+import('./home-screen.js?v=10').catch((error) => console.warn('Home screen unavailable', error));
