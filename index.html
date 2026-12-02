@@ -3033,8 +3033,11 @@ const FOLEY = {
   reelTick(v) {
     // A new spin is a run of ticks after a pause; ticks that arrive just after
     // the last reel stopped belong to the old spin and are ignored.
+    // A stall mid-spin (a busy frame on a slow device) must not restart it:
+    // a fresh spin needs the reels stopped, or a long silence.
     const now = performance.now();
-    const fresh = now - motorLive > 400;
+    const gap = now - motorLive;
+    const fresh = gap > 1500 || (gap > 400 && reelsSpinning <= 0);
     motorLive = now;
     if (fresh) { reelsSpinning = 3; play('button', { gain: 0.36, wet: 0.12 }); }
     if (reelsSpinning <= 0) return;
