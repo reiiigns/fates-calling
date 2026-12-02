@@ -1,5 +1,5 @@
-const CACHE='fates-calling-v10';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./game-modes.css?v=10','./game-modes.js?v=10','./home-screen.js?v=10','./three-reveal.js?v=10','./screenshots/fates-die.png','./screenshots/fates-roulette.png','./screenshots/fates-slots.png','./screenshots/fates-deck.png','./screenshots/thumb-die.svg','./screenshots/thumb-roulette.svg','./screenshots/thumb-slots.svg','./screenshots/thumb-cards.svg'];
+const CACHE='fates-calling-v11';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./game-modes.css?v=11','./game-modes.js?v=11','./home-screen.js?v=11','./three-reveal.js?v=11','./slots3d.js?v=11','./vendor/three.module.min.js','./vendor/three.core.min.js','./fonts/ultra-latin-400-normal.woff2','./fonts/zilla-slab-latin-600-normal.woff2','./fonts/zilla-slab-latin-700-normal.woff2','./screenshots/fates-die.png','./screenshots/fates-roulette.png','./screenshots/fates-slots.png','./screenshots/fates-deck.png','./screenshots/thumb-die.svg','./screenshots/thumb-roulette.svg','./screenshots/thumb-slots.jpg','./screenshots/thumb-cards.svg'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));

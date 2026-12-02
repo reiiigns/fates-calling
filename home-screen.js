@@ -1,7 +1,7 @@
 const MODES = [
   { id: 'die', title: 'Fate Die', eyebrow: 'Fantasy roll', copy: 'Roll a faceted D20 to call one student.', image: './screenshots/thumb-die.svg' },
   { id: 'roulette', title: 'Roulette', eyebrow: 'Classic casino', copy: 'Watch the numbered wheel slow beneath its fixed marker.', image: './screenshots/thumb-roulette.svg' },
-  { id: 'slots', title: 'Lucky Slots', eyebrow: 'Casino reels', copy: 'Casino symbols replace leading zeroes in the number.', image: './screenshots/thumb-slots.svg' },
+  { id: 'slots', title: 'Lucky Slots', eyebrow: 'Casino reels', copy: 'Casino symbols replace leading zeroes in the number.', image: './screenshots/thumb-slots.jpg' },
   { id: 'cards', title: "Fate's Deck", eyebrow: 'Vintage draw', copy: 'Shuffle the deck, draw a card, and turn it face-up.', image: './screenshots/thumb-cards.svg' },
 ];
 
