@@ -23,6 +23,8 @@
 - **Fate's Deck:** a readable inline `<script id="deck3d-module">` (`window.fatesDeck3D`) rendering into `#deckDom`. `buildDeck()` (r128) is its fallback.
 - **Fate Die:** a readable inline `<script id="die3d-module">` (`window.fatesDie3D`) rendering into `#dieDom`. It calls the page's own `searchDieRoll` physics and keeps the locked top-down camera. `buildDie()` (r128) is its fallback.
 - **Home cards:** the "v25 HOME CARD THUMBNAILS" script renders a snapshot of each game for its card.
+- **Foley:** a readable inline `<script id="foley-module">` (`window.FOLEY`) synthesises every sound (no audio files) and re-points the page's `SFX` names at it, dispatching on `currentGame`. `FOLEY.hooks.onPlay`/`onLoop` let tests log what plays.
+- **GPU memory:** each 3D module releases its drawing buffer when its game is off screen and rebuilds on a fresh canvas after a lost WebGL context (iPad Safari reclaims contexts under memory pressure). Keep both behaviours in any new 3D scene; without them a lost context drops the game to its fallback for good.
 - **Version stamp:** `FATES CANVAS vNN` appears twice, in the header and the footer. Bump both for each release.
 
 ## Testing
