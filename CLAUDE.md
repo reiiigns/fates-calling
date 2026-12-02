@@ -20,6 +20,7 @@
 - **Three.js r186:** an inlined data-URI script, published as `window.__THREE186`.
 - **Lucky Slots:** a base64 data-URI script (`window.fatesSlots3D`) rendering into `#slotsDom`. The DOM neon machine is its fallback.
 - **Roulette:** a readable inline `<script id="roulette3d-module">` (`window.fatesRoulette3D`) rendering into `#rouletteDom`. `buildRoulette()` (r128) is its fallback.
+- **Fate's Deck:** a readable inline `<script id="deck3d-module">` (`window.fatesDeck3D`) rendering into `#deckDom`. `buildDeck()` (r128) is its fallback.
 - **Home cards:** the "v25 HOME CARD THUMBNAILS" script renders a snapshot of each game for its card.
 - **Version stamp:** `FATES CANVAS vNN` appears twice, in the header and the footer. Bump both for each release.
 
@@ -27,6 +28,7 @@
 - Serve the repo root locally (e.g. `python3 -m http.server`) and drive it with Playwright. Launch Chromium with `--use-angle=swiftshader --enable-unsafe-swiftshader` for WebGL.
 - **Every result must match its animation.** For the roulette, `window.fatesRoulette3D.inspect()` reports which pocket the ball physically rests in; compare it with the header's "Last called".
 - Also check:
+  - for the deck, `window.fatesDeck3D.inspect()` reports the number painted on the revealed card and whether it faces the camera
   - class sizes 1–200, tap/Space settle, and Motion → Reduced
   - all four games, the fallback scene, and `/v2/index.html`
   - no page errors, and no 404s in the server log
