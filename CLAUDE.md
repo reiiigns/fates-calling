@@ -18,7 +18,7 @@
 - **App script:** `GAMES` (copy), `DEV` (per-game settings), `pool`, `SFX`, `REVEAL_PAD`, and the `startPlay` → `scene.play(student, done, scale)` → `finishPlay` flow.
 - **"THREE.JS SCENES" script:** runs on the page's r128 global `THREE`. It holds the die physics (`simulateDieRoll`/`searchDieRoll`) and the r128 fallback scenes for the die, roulette and deck, plus `mountScene()`, which picks each game's layer.
 - **Three.js r186:** an inlined data-URI script, published as `window.__THREE186`.
-- **Lucky Slots:** a base64 data-URI script (`window.fatesSlots3D`) rendering into `#slotsDom`. The DOM neon machine is its fallback.
+- **Lucky Slots:** a base64 data-URI script (`window.fatesSlots3D`) rendering into `#slotsDom`. Its `BRAND`/`COPY` constants hold the machine's FATE lettering and slogans (decode, edit, re-encode). The DOM neon machine is its fallback.
 - **Roulette:** a readable inline `<script id="roulette3d-module">` (`window.fatesRoulette3D`) rendering into `#rouletteDom`. `buildRoulette()` (r128) is its fallback.
 - **Fate's Deck:** a readable inline `<script id="deck3d-module">` (`window.fatesDeck3D`) rendering into `#deckDom`. `buildDeck()` (r128) is its fallback.
 - **Fate Die:** a readable inline `<script id="die3d-module">` (`window.fatesDie3D`) rendering into `#dieDom`. It calls the page's own `searchDieRoll` physics and keeps the locked top-down camera. `buildDie()` (r128) is its fallback.
