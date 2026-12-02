@@ -32,7 +32,6 @@
       reel.classList.remove('winner', 'spinning');
       reel.querySelector('.slot-strip').style.transform = 'translateY(0)';
     });
-    window.fatesSlots3D?.reset();
     cardTable.classList.remove('drawing', 'shuffling');
     drawnCard.classList.remove('turning', 'revealed', 'flight', 'settled');
     $('cardHand')?.classList.remove('reaching');
@@ -173,7 +172,6 @@
       slotMachine.classList.remove('jackpot');
       void slotMachine.offsetWidth;
       slotMachine.classList.add('jackpot');
-      window.fatesSlots3D?.celebrate();
     }
     if (reducedMotion) return;
     const burst = document.createElement('div');
@@ -230,35 +228,20 @@
   }
 
   async function spinSlots(student, duration) {
-    const digits = String(student).padStart(3, '0');
-    // Leading zeroes land on casino symbols; every other reel shows a digit.
-    const isLeadingZero = (i) => digits[i] === '0'
-      && [...digits.slice(0, i + 1)].every((digit) => digit === '0')
-      && [...digits.slice(i + 1)].some((digit) => digit !== '0');
-
-    // The chrome WebGL machine (slots3d.js) when it is running.
-    const slots3d = window.fatesSlots3D;
-    if (slots3d?.isActive?.()) {
-      const shown = await slots3d.spin({
-        faces: [...digits].map((digit, i) => (isLeadingZero(i) ? null : Number(digit))),
-        duration,
-        settleRequested: () => window.fatesSettleRequested?.(),
-        onReelStop: () => window.fatesReelStop?.(),
-      });
-      if (shown) return;
-    }
-
-    // CSS reels: the fallback when WebGL is unavailable.
     slotMachine.classList.remove('pulling');
     void slotMachine.offsetWidth;
     slotMachine.classList.add('pulling');
+    const digits = String(student).padStart(3, '0');
     const casinoSymbols = ['🍒', '🍋', '🔔', '💎', '⭐', '7', 'BAR', '🍀'];
     const reelOutcomes = [];
     reels.forEach((reel, i) => {
       const strip = reel.querySelector('.slot-strip');
       const stride = motionOptions.symbols + 1;
       const targetCell = strip.children[(24 + Number(digits[i])) * stride];
-      targetCell.textContent = isLeadingZero(i)
+      const isLeadingZero = digits[i] === '0'
+        && [...digits.slice(0, i + 1)].every((digit) => digit === '0')
+        && [...digits.slice(i + 1)].some((digit) => digit !== '0');
+      targetCell.textContent = isLeadingZero
         ? casinoSymbols[window.crypto?.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] % casinoSymbols.length : Math.floor(Math.random() * casinoSymbols.length)]
         : digits[i];
       reelOutcomes[i] = targetCell.textContent;
@@ -461,7 +444,6 @@
     cardTable.style.removeProperty('--shuffle-passes');
     cardTable.style.removeProperty('--shuffle-duration');
     slotMachine.classList.remove('jackpot');
-    window.fatesSlots3D?.reset();
     scenes.forEach((scene) => scene.classList.remove('celebrating'));
     cardTable.querySelector('.card-hand')?.classList.remove('reaching');
     drawnCard.classList.remove('turning', 'revealed', 'flight', 'settled');
@@ -472,5 +454,5 @@
   setMode('die');
 })();
 
-import('./three-reveal.js?v=11').catch((error) => console.warn('Three.js reveal layer unavailable', error));
-import('./home-screen.js?v=11').catch((error) => console.warn('Home screen unavailable', error));
+import('./three-reveal.js?v=10').catch((error) => console.warn('Three.js reveal layer unavailable', error));
+import('./home-screen.js?v=10').catch((error) => console.warn('Home screen unavailable', error));

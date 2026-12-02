@@ -340,27 +340,3 @@ body.game-active .app{position:relative}
   .home-screen{align-content:start;padding-top:20px}
   .home-subtitle{margin-bottom:12px}
 }
-
-/* Lucky Slots: chrome WebGL machine (slots3d.js). The CSS cabinet above stays
-   as the fallback and is hidden once the 3D machine is running. */
-@font-face{font-family:"Ultra";src:url(./fonts/ultra-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-.slot-scene{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.slot-machine .slot-controls{display:none!important}
-.slot-machine{height:auto!important}
-.slot3d{display:none;position:relative;width:100%;flex:1 1 auto;min-height:0}
-.slot3d canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .6s ease;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
-.slot3d.is-ready canvas{opacity:1}
-.game-stage.slots-3d .slot-machine{display:none}
-.game-stage.slots-3d .slot-scene{width:100%;height:100%;perspective:none;gap:4px}
-.game-stage.slots-3d .slot3d{display:block}
-.game-stage[data-scene="slots"].slots-3d:before{inset:2% 20% 14%;background:radial-gradient(ellipse,#ffcf8a24,transparent 70%)}
-.slots-3d .scene-dev-panel label:has(#devSymbols){display:none}
-.game-stage[data-scene="slots"]{height:min(76vh,620px)}
-.slot-spin-dock{flex:none;display:flex;justify-content:center;align-items:center;padding:4px 0 10px;position:relative;z-index:3}
-.slot-spin-dock .slot-spin-button{font-family:Ultra,"Rockwell Extra Bold",Rockwell,Georgia,serif!important;font-weight:400;font-size:24px;line-height:1;letter-spacing:5px;color:#fbecc8;min-width:190px;min-height:58px;padding:12px 36px 14px;border-radius:16px;border:3px solid #f3f3f6;background:radial-gradient(130% 100% at 50% 0%,#ff6a5c 0%,#d61f28 38%,#8e0a12 78%,#5c050a 100%);box-shadow:0 0 0 2px #8a8a93,0 0 0 5px #dadadf,0 0 0 6px #55555d,inset 0 2px 0 #ffb9ad,inset 0 -6px 10px #4a0408,0 7px 0 #3d0408,0 12px 26px #000b,0 0 30px #ff3b2f55;text-shadow:0 2px 0 #520509,0 0 12px #ff9d8a88;transition:transform .12s,box-shadow .12s,filter .2s,opacity .2s}
-.slot-spin-dock .slot-spin-button:hover:not(:disabled){filter:brightness(1.12)}
-.slot-spin-dock .slot-spin-button:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 0 2px #8a8a93,0 0 0 5px #dadadf,0 0 0 6px #55555d,inset 0 2px 0 #ffb9ad,inset 0 -4px 8px #4a0408,0 2px 0 #3d0408,0 6px 14px #000b,0 0 22px #ff3b2f44}
-.slot-spin-dock .slot-spin-button:disabled{opacity:.5;filter:saturate(.55);cursor:not-allowed}
-.slot-spin-dock .slot-spin-button:focus-visible{outline:3px solid #ffd98a;outline-offset:6px}
-@media(min-width:761px){.game-active .slot-spin-dock .slot-spin-button{min-width:clamp(170px,14vw,240px);min-height:clamp(52px,6.5vh,72px);font-size:clamp(20px,2vw,30px)}}
-@media(prefers-reduced-motion:reduce){.slot3d canvas{transition:none}.slot-spin-dock .slot-spin-button{transition:none}}
