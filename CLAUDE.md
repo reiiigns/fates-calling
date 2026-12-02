@@ -16,7 +16,7 @@
 
 ## Inside index.html
 - **App script:** `GAMES` (copy), `DEV` (per-game settings), `pool`, `SFX`, `REVEAL_PAD`, and the `startPlay` → `scene.play(student, done, scale)` → `finishPlay` flow.
-- **"THREE.JS SCENES" script:** runs on the page's r128 global `THREE`. It holds the die, deck and fallback scenes, plus `mountScene()`, which picks each game's layer.
+- **"THREE.JS SCENES" script:** runs on the page's r128 global `THREE`. It holds the die scene and the r128 fallbacks for the roulette and deck, plus `mountScene()`, which picks each game's layer.
 - **Three.js r186:** an inlined data-URI script, published as `window.__THREE186`.
 - **Lucky Slots:** a base64 data-URI script (`window.fatesSlots3D`) rendering into `#slotsDom`. The DOM neon machine is its fallback.
 - **Roulette:** a readable inline `<script id="roulette3d-module">` (`window.fatesRoulette3D`) rendering into `#rouletteDom`. `buildRoulette()` (r128) is its fallback.
